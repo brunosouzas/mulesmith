@@ -18,7 +18,7 @@ Delivery: D this Mac
 Model: 4 install locally
 Integration branch: `main`
 Data: none
-Docs: README.md, AGENTS.md, docs/, CHANGELOG.md, tooling/evals/README.md, each skill's rules.md and references/ (brunosouzas)
+Docs: README.md, AGENTS.md, docs/, CHANGELOG.md, tooling/evals/README.md, each skill's SKILL.md, rules.md and references/ (brunosouzas)
 
 - Build: `claude plugin validate .` and `claude plugin validate plugins/<plugin>`
 - Test: the scripts' unit tests, `tooling/ci/check-skill-frontmatter.py`, `tooling/ci/check-docnames-examples.sh` and `tooling/ci/package-examples.sh`, as `.github/workflows/ci.yml` runs them
