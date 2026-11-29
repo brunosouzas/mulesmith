@@ -1,6 +1,6 @@
 ---
 name: munit
-description: "Rules for MUnit 3 tests of Mule 4 applications - what a test asserts, mocking outbound calls, error-path tests, the coverage gate, and testing each API endpoint through the HTTP listener and the APIkit router. Use when writing, changing, reviewing or fixing an MUnit test or suite under src/test/munit/, when a change adds or changes an endpoint and needs its tests, or when an MUnit run fails; recognise it by munit:test, munit-tools:mock-when or the munit-maven-plugin in a pom.xml. Do NOT use it for the flow under test itself, or for tests of a standalone DataWeave library. It supersedes the `munit` skill of the `mulesoft` plugin (brunosouzas/agent-skills) when both are installed: same IDs MUNIT-1 to MUNIT-4, plus MUNIT-5 to MUNIT-7."
+description: "Rules for MUnit 3 tests of Mule 4 applications - what a test asserts, mocking outbound calls, error-path tests, the coverage gate, and testing each API endpoint through the HTTP listener and the APIkit router. Use when writing, changing, reviewing or fixing an MUnit test or suite under src/test/munit/, when a change adds or changes an endpoint and needs its tests, or when an MUnit run fails; recognise it by munit:test, munit-tools:mock-when or the munit-maven-plugin in a pom.xml. Do NOT use it for the flow under test itself, or for tests of a standalone DataWeave library."
 metadata:
   aliases: "munit 3, munit tools"
 ---

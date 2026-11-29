@@ -1,6 +1,6 @@
 ---
 name: dataweave
-description: Rules for DataWeave 2 - scripts and modules, null and missing fields, typed pure functions, match with an else, explicit date and number formats, indexing large collections, and tests of each function with its edge cases. Use when writing, changing, reviewing or explaining a DataWeave transform, a .dwl script or module, or a snippet; recognise it by .dwl files, %dw 2.0 headers or ee:transform elements. Do NOT use it for the Mule flow around the transform, its connectors or error handling (mule-app), the structure of an MUnit suite (munit), or the names of .dwl files (the project's conventions or a private pack). It supersedes the `dataweave` skill of brunosouzas/agent-skills when both are installed, keeping its rule IDs.
+description: Rules for DataWeave 2 - scripts and modules, null and missing fields, typed pure functions, match with an else, explicit date and number formats, indexing large collections, and tests of each function with its edge cases. Use when writing, changing, reviewing or explaining a DataWeave transform, a .dwl script or module, or a snippet; recognise it by .dwl files, %dw 2.0 headers or ee:transform elements. Do NOT use it for the Mule flow around the transform, its connectors or error handling (mule-app), the structure of an MUnit suite (munit), or the names of .dwl files (the project's conventions or a private pack).
 metadata:
   aliases: "dataweave 2, dwl"
 ---

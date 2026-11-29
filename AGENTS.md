@@ -10,6 +10,17 @@ Claude Code plugins for MuleSoft and API engineering. This file is for agents wo
 - `tooling/evals/`: the fixed eval cases (`cases/<id>/`: prompt, fixture, rubric, graders) and their runners. See `tooling/evals/README.md`.
 - `docs/`: architecture, decisions, and the results of the proof of concept these plugins came from.
 
+## Delivery
+
+Stack: Claude Code plugins, Markdown, YAML, Python, GitHub Actions, Mule 4 examples
+Delivery: D this Mac
+Model: 4 install locally
+Integration branch: `main`
+Data: none
+Docs: README.md, AGENTS.md, docs/, CHANGELOG.md, tooling/evals/README.md, each skill's rules.md and references/ (brunosouzas)
+
+- Deliver and verify: `claude plugin marketplace update mulesmith`, then `claude plugin update <plugin>@mulesmith` for each plugin whose version changed; `claude plugin list` shows the new version and no skill name twice
+
 ## Rules for changing a skill
 
 - **Names are fixed slugs.** Plugin and skill names are technical and carry no brand. A plugin `name` never changes once published.
