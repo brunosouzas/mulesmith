@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+`mule-engineering` 1.2.1: the descriptions of `mule-app`, `dataweave`, `munit` and `mule-sdk` no longer say they supersede the skills of brunosouzas/agent-skills, which is archived; `docs/scope.md` no longer points delivery to its `delivery` plugin.
+
 Renamed from devFoundry (repository `devfoundry-plugins`) to Mulesmith (repository `mulesmith`). The marketplace is now `mulesmith`; plugin names are unchanged. The profile `apiVersion` is now `mulesmith/v1` (it was `devfoundry/v1`): change it in your profiles and packs. `docs/scope.md` says the repository is MuleSoft only; other languages go to a separate repository, `devfoundry`.
 
 ## 1.1.0, 2026-11-20

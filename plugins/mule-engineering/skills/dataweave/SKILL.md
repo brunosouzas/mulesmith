@@ -1,6 +1,6 @@
 ---
 name: dataweave
-description: Rules for DataWeave 2 - scripts and modules, null and missing fields, typed pure functions, match with an else, explicit date and number formats, indexing large collections, and tests of each function with its edge cases. Use when writing, changing, reviewing or explaining a DataWeave transform, a .dwl script or module, or a snippet; recognise it by .dwl files, %dw 2.0 headers or ee:transform elements. Do NOT use it for the Mule flow around the transform, its connectors or error handling (mule-app), the structure of an MUnit suite (munit), or the names of .dwl files (the project's conventions or a private pack). It supersedes the `dataweave` skill of brunosouzas/agent-skills when both are installed, keeping its rule IDs.
+description: Rules for DataWeave 2 - scripts and modules, null and missing fields, typed pure functions, match with an else, explicit date and number formats, indexing large collections, and tests of each function with its edge cases. Use when writing, changing, reviewing or explaining a DataWeave transform, a .dwl script or module, or a snippet; recognise it by .dwl files, %dw 2.0 headers or ee:transform elements. Do NOT use it for the Mule flow around the transform, its connectors or error handling (mule-app), the structure of an MUnit suite (munit), or the names of .dwl files (the project's conventions or a private pack).
 metadata:
   aliases: "dataweave 2, dwl"
 ---
@@ -19,6 +19,6 @@ What is particular to DataWeave 2 work, inside a Mule application or on its own.
 
 ## Rules
 
-Read `${CLAUDE_SKILL_DIR}/rules.md` and act on every rule as its `Class:` says: `auto`, apply it; `propose`, recommend it, say what it costs, and apply it only when the developer agrees or the task already asks for it or implies it; `ask`, stop and ask the developer before acting on it. Cite a rule by its ID and this skill's version, for example "breaks DW-7 (dataweave 1.2.0)".
+Read `${CLAUDE_SKILL_DIR}/rules.md` and act on every rule as its `Class:` says: `auto`, apply it; `propose`, recommend it, say what it costs, and apply it only when the developer agrees or the task already asks for it or implies it; `ask`, stop and ask the developer before acting on it. Cite a rule by its ID and this skill's version, for example "breaks DW-7 (dataweave 1.2.1)".
 
 If the project has an `engineering/profile.yaml`, apply these rules as the `project-profile` skill (engineering-profile) resolves them: skip a rule a pack or the project disabled, use the text and class of an overridden rule, and follow the rules the packs add. A rule marked `(floor)` always applies as written here.

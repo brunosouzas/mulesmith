@@ -46,7 +46,7 @@ The public layer never holds personal or company material, and never client data
 ## Out of scope
 
 - **Agents and processes.** They belong to the personal or company layer (see above): spec-driven development, design reviews, approvals and boards included.
-- **Delivery, pipelines and deployment.** They are covered by the `delivery` plugin of brunosouzas/agent-skills and by each company's own process.
+- **Delivery, pipelines and deployment.** They belong to each company's or maintainer's own process.
 - **Company rules packs and client material.** They live in private repositories.
 - **Hosts other than Claude Code.** No other host for now.
 
