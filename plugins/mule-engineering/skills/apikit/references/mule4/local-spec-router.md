@@ -1,6 +1,6 @@
 # Verified example: an APIkit router on a spec kept in the project
 
-Project: `${CLAUDE_SKILL_DIR}/assets/mule4/local-spec-router/` (Mule 4.9.5, APIkit 1.13.3, HTTP 1.10.3, MUnit 3.4.0). `scripts/verify-examples.sh` builds it and runs its 4 tests. A synthetic orders API: `GET /orders?status=` and `GET /orders/{orderId}`, both calling a backend over HTTP.
+Project: `${CLAUDE_SKILL_DIR}/assets/mule4/local-spec-router/` (Mule CE 4.9.0, APIkit 1.13.3, HTTP 1.10.3, MUnit 3.4.0). `scripts/verify-examples.sh` builds it and runs its 4 tests. It runs on Mule CE, so its transforms are DataWeave in `set-payload`; a project on the Enterprise runtime keeps its `ee:transform`. A synthetic orders API: `GET /orders?status=` and `GET /orders/{orderId}`, both calling a backend over HTTP.
 
 ## What the example leaves out on purpose
 

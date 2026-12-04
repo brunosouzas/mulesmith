@@ -3,14 +3,12 @@
       xmlns:munit="http://www.mulesoft.org/schema/mule/munit"
       xmlns:munit-tools="http://www.mulesoft.org/schema/mule/munit-tools"
       xmlns:http="http://www.mulesoft.org/schema/mule/http"
-      xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core"
       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
       xsi:schemaLocation="
         http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
         http://www.mulesoft.org/schema/mule/munit http://www.mulesoft.org/schema/mule/munit/current/mule-munit.xsd
         http://www.mulesoft.org/schema/mule/munit-tools http://www.mulesoft.org/schema/mule/munit-tools/current/mule-munit-tools.xsd
-        http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd
-        http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
+        http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd">
 
   <!-- The HTTP tests send a real request to the listener, so the global error handler and the listener's error
        response are part of what is tested (MUNIT-5). http.port is a free port (dynamicPorts in pom.xml). -->
@@ -154,13 +152,10 @@
       <munit:set-event>
         <munit:payload value='#[output application/json --- { id: "C-1002", statusCode: "S", createdAt: "20231231" }]' mediaType="application/json"/>
       </munit:set-event>
-      <ee:transform>
-        <ee:message><ee:set-payload><![CDATA[%dw 2.0
-import * from dwl::customer::CustomerMapping
+      <set-payload value='#[import * from dwl::customer::CustomerMapping
 output application/json
 ---
-toCustomer(payload)]]></ee:set-payload></ee:message>
-      </ee:transform>
+toCustomer(payload)]'/>
     </munit:execution>
     <munit:validation>
       <munit-tools:assert-that expression="#[payload.name]" is='#[MunitTools::equalTo("")]'/>
@@ -174,13 +169,10 @@ toCustomer(payload)]]></ee:set-payload></ee:message>
       <munit:set-event>
         <munit:payload value='#[output application/json --- { id: "C-1003", statusCode: "X", createdAt: "20240105" }]' mediaType="application/json"/>
       </munit:set-event>
-      <ee:transform>
-        <ee:message><ee:set-payload><![CDATA[%dw 2.0
-import * from dwl::customer::CustomerMapping
+      <set-payload value='#[import * from dwl::customer::CustomerMapping
 output application/json
 ---
-toCustomer(payload)]]></ee:set-payload></ee:message>
-      </ee:transform>
+toCustomer(payload)]'/>
     </munit:execution>
   </munit:test>
 
@@ -190,13 +182,10 @@ toCustomer(payload)]]></ee:set-payload></ee:message>
       <munit:set-event>
         <munit:payload value='#[output application/json --- { id: "C-1003", statusCode: 1, createdAt: "20240105" }]' mediaType="application/json"/>
       </munit:set-event>
-      <ee:transform>
-        <ee:message><ee:set-payload><![CDATA[%dw 2.0
-import * from dwl::customer::CustomerMapping
+      <set-payload value='#[import * from dwl::customer::CustomerMapping
 output application/json
 ---
-toCustomer(payload)]]></ee:set-payload></ee:message>
-      </ee:transform>
+toCustomer(payload)]'/>
     </munit:execution>
   </munit:test>
 

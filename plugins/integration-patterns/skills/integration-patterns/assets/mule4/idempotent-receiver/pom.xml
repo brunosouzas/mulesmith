@@ -8,9 +8,10 @@
   <packaging>mule-application</packaging>
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <app.runtime>4.9.5</app.runtime>
+    <app.runtime>4.9.0</app.runtime>
     <mule.maven.plugin.version>4.10.3</mule.maven.plugin.version>
     <munit.version>3.4.0</munit.version>
+    <activemq.version>5.19.12</activemq.version>
   </properties>
   <build>
     <plugins>
@@ -19,26 +20,42 @@
         <artifactId>mule-maven-plugin</artifactId>
         <version>${mule.maven.plugin.version}</version>
         <extensions>true</extensions>
+        <configuration>
+          <!-- The JMS connector brings no broker client: the application shares its own with it. -->
+          <sharedLibraries>
+            <sharedLibrary><groupId>org.apache.activemq</groupId><artifactId>activemq-client</artifactId></sharedLibrary>
+            <sharedLibrary><groupId>org.apache.activemq</groupId><artifactId>activemq-broker</artifactId></sharedLibrary>
+          </sharedLibraries>
+        </configuration>
       </plugin>
       <plugin>
         <groupId>com.mulesoft.munit.tools</groupId>
         <artifactId>munit-maven-plugin</artifactId>
         <version>${munit.version}</version>
         <executions><execution><id>test</id><phase>test</phase><goals><goal>test</goal></goals></execution></executions>
-        <configuration><runtimeVersion>${app.runtime}</runtimeVersion></configuration>
+        <configuration>
+          <runtimeProduct>MULE</runtimeProduct>
+          <runtimeVersion>${app.runtime}</runtimeVersion>
+          <!-- Tests only: an in-memory broker inside the app instead of the one config.yaml names, so they run by themselves. -->
+          <systemPropertyVariables>
+            <jms.brokerUrl>vm://localhost?broker.persistent=false&amp;broker.useJmx=false</jms.brokerUrl>
+          </systemPropertyVariables>
+        </configuration>
       </plugin>
     </plugins>
   </build>
   <dependencies>
     <dependency><groupId>org.mule.connectors</groupId><artifactId>mule-http-connector</artifactId><version>1.10.3</version><classifier>mule-plugin</classifier></dependency>
-    <dependency><groupId>com.mulesoft.connectors</groupId><artifactId>anypoint-mq-connector</artifactId><version>4.0.11</version><classifier>mule-plugin</classifier></dependency>
+    <dependency><groupId>org.mule.connectors</groupId><artifactId>mule-jms-connector</artifactId><version>1.10.3</version><classifier>mule-plugin</classifier></dependency>
+    <dependency><groupId>org.apache.activemq</groupId><artifactId>activemq-client</artifactId><version>${activemq.version}</version></dependency>
+    <!-- Test scope: only for the tests' in-memory broker. Against its own broker the application ships the client alone. -->
+    <dependency><groupId>org.apache.activemq</groupId><artifactId>activemq-broker</artifactId><version>${activemq.version}</version><scope>test</scope></dependency>
     <!-- The dedup store. -->
     <dependency><groupId>org.mule.connectors</groupId><artifactId>mule-objectstore-connector</artifactId><version>1.2.2</version><classifier>mule-plugin</classifier></dependency>
     <dependency><groupId>com.mulesoft.munit</groupId><artifactId>munit-runner</artifactId><version>${munit.version}</version><classifier>mule-plugin</classifier><scope>test</scope></dependency>
     <dependency><groupId>com.mulesoft.munit</groupId><artifactId>munit-tools</artifactId><version>${munit.version}</version><classifier>mule-plugin</classifier><scope>test</scope></dependency>
   </dependencies>
   <repositories>
-    <repository><id>anypoint-exchange-v3</id><url>https://maven.anypoint.mulesoft.com/api/v3/maven</url></repository>
     <repository><id>mulesoft-releases</id><url>https://repository.mulesoft.org/releases/</url></repository>
   </repositories>
   <pluginRepositories>

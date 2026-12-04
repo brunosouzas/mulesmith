@@ -2,21 +2,24 @@
 <mule xmlns="http://www.mulesoft.org/schema/mule/core"
       xmlns:http="http://www.mulesoft.org/schema/mule/http"
       xmlns:sockets="http://www.mulesoft.org/schema/mule/sockets"
-      xmlns:anypoint-mq="http://www.mulesoft.org/schema/mule/anypoint-mq"
+      xmlns:jms="http://www.mulesoft.org/schema/mule/jms"
       xmlns:os="http://www.mulesoft.org/schema/mule/os"
       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
       xsi:schemaLocation="
         http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
         http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd
         http://www.mulesoft.org/schema/mule/sockets http://www.mulesoft.org/schema/mule/sockets/current/mule-sockets.xsd
-        http://www.mulesoft.org/schema/mule/anypoint-mq http://www.mulesoft.org/schema/mule/anypoint-mq/current/mule-anypoint-mq.xsd
+        http://www.mulesoft.org/schema/mule/jms http://www.mulesoft.org/schema/mule/jms/current/mule-jms.xsd
         http://www.mulesoft.org/schema/mule/os http://www.mulesoft.org/schema/mule/os/current/mule-os.xsd">
 
   <configuration-properties file="config.yaml"/>
 
-  <anypoint-mq:config name="payments-mq-config">
-    <anypoint-mq:connection url="${mq.url}" clientId="${mq.clientId}" clientSecret="${mq.clientSecret}"/>
-  </anypoint-mq:config>
+  <jms:config name="payments-jms-config">
+    <jms:active-mq-connection>
+      <!-- The connector allows no redelivery unless told: without maxRedelivery, a message that is not acknowledged is not delivered again. -->
+      <jms:factory-configuration brokerUrl="${jms.brokerUrl}" maxRedelivery="${jms.maxRedelivery}"/>
+    </jms:active-mq-connection>
+  </jms:config>
 
   <http:request-config name="payments-api-config" basePath="${payments.basePath}" responseTimeout="${payments.responseTimeoutMillis}">
     <http:request-connection protocol="HTTPS" host="${payments.host}" port="${payments.port}">

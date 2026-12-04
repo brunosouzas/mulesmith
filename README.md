@@ -21,7 +21,9 @@ Each pattern has a platform-neutral reference and a Mule 4 realization backed by
 - **For Mule projects:** what your project already builds with, so the agent can run `mvn clean test`:
   - the JDK your Mule runtime supports (17, which Mule 4.6 and later support);
   - Maven 3.9.x, because Maven 3.10 breaks the Mule Maven plugins;
-  - access to MuleSoft's EE Maven repository, which MUnit needs.
+  - access to the Maven repositories your project uses.
+
+  The verified examples run on Mule CE from public repositories: no credential and no licence.
 - **Optional:** [`uv`](https://docs.astral.sh/uv/), to print the rules a project profile puts in effect (see [Check what is in effect](#check-what-is-in-effect)).
 
 ## Install
@@ -390,9 +392,10 @@ The skills write rules into code that ships, in a domain where a model can be co
    - it validates the manifests and the skill frontmatter;
    - it runs the scripts' unit tests;
    - it checks the display names and flow descriptions of the examples;
-   - it compiles and packages every example.
+   - it compiles and packages every example;
+   - it runs every example's MUnit tests on Mule CE.
 
-   MUnit needs MuleSoft's EE repository, which needs credentials, so it runs locally.
+   All of it comes from public repositories, with no credential.
 3. **Fixed eval cases** (`tooling/evals/cases/`) check that the agent behaves differently *because of* the skill. A case runs in two arms, from the same synthetic project and the same prompt, 3 runs per model in each arm:
    - **baseline:** Claude Code with no plugins;
    - **plugin:** the same, with the plugins.

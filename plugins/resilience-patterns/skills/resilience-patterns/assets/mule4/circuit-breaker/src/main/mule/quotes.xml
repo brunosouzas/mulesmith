@@ -6,13 +6,11 @@
       xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
       xmlns:http="http://www.mulesoft.org/schema/mule/http"
       xmlns:os="http://www.mulesoft.org/schema/mule/os"
-      xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core"
       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
       xsi:schemaLocation="
         http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
         http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd
-        http://www.mulesoft.org/schema/mule/os http://www.mulesoft.org/schema/mule/os/current/mule-os.xsd
-        http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
+        http://www.mulesoft.org/schema/mule/os http://www.mulesoft.org/schema/mule/os/current/mule-os.xsd">
 
   <!-- GET /quotes?zip=...: a freight quote. While the circuit is open, answer 503 with Retry-After at once instead of waiting. -->
   <flow name="get-freight-quote-flow">
@@ -26,14 +24,7 @@
     </http:listener>
     <set-variable variableName="zip" value="#[output application/java --- (attributes.queryParams.zip default '') as String]"/>
     <flow-ref name="call-carrier-rates-with-breaker-flow"/>
-    <ee:transform>
-      <ee:message>
-        <ee:set-payload><![CDATA[%dw 2.0
-output application/json
----
-{ zip: vars.zip, price: payload.price, currency: payload.currency }]]></ee:set-payload>
-      </ee:message>
-    </ee:transform>
+    <set-payload value='#[output application/json --- { zip: vars.zip, price: payload.price, currency: payload.currency }]'/>
     <error-handler>
       <on-error-continue type="BREAKER:OPEN">
         <set-variable variableName="httpStatus" value="503"/>

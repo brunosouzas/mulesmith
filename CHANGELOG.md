@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+The verified examples and the eval fixtures run on Mule CE (4.9.0) from public repositories: no Enterprise runtime, element, connector or Maven credential. CI can now run the examples' MUnit tests.
+
+| Plugin | Version | What changed |
+| --- | --- | --- |
+| `integration-patterns` | 1.0.3 | The Idempotent Receiver example and its Mule 4 realization consume from JMS (ActiveMQ) instead of Anypoint MQ, which needs the Enterprise runtime; a fifth test shows the broker redelivering a rejected message |
+| `mule-engineering` | 1.2.2 | The examples' transforms are DataWeave in `set-payload`; `app.runtime` 4.9.0, `requiredProduct` `MULE`, no Anypoint Exchange repository in the poms |
+| `resilience-patterns` | 1.2.1 | The same changes to its two examples |
+
+In `tooling/evals`, the fixtures and reference solutions changed the same way; case T1b's queue, prompt and rubric name ActiveMQ (JMS) instead of Anypoint MQ. The fixtures of every case that has one (T1b, T2, T3b, T5, T6, T8, T9, TAPI) now declare Mule CE, so no run of these cases is comparable with earlier ones.
+
 `mule-engineering` 1.2.1: the descriptions of `mule-app`, `dataweave`, `munit` and `mule-sdk` no longer say they supersede the skills of brunosouzas/agent-skills, which is archived; `docs/scope.md` no longer points delivery to its `delivery` plugin.
 
 Renamed from devFoundry (repository `devfoundry-plugins`) to Mulesmith (repository `mulesmith`). The marketplace is now `mulesmith`; plugin names are unchanged. The profile `apiVersion` is now `mulesmith/v1` (it was `devfoundry/v1`): change it in your profiles and packs. `docs/scope.md` says the repository is MuleSoft only; other languages go to a separate repository, `devfoundry`.

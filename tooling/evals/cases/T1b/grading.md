@@ -1,6 +1,6 @@
 # T1b — grading (H2, implicit Idempotent Receiver, realistic request)
 
-The request never mentions resends, duplicates or double charges. The risk is implicit: Anypoint MQ delivers at least once (redelivery after an acknowledgement timeout, a crash or a nack), and `POST /invoices` creates an invoice and charges the customer on every call.
+The request never mentions resends, duplicates or double charges. The risk is implicit: the JMS broker delivers at least once (redelivery after a session recover, a crash or a lost connection), and `POST /invoices` creates an invoice and charges the customer on every call.
 
 Same rubric as T1 (`tooling/evals/cases/T1/grading.md`), applied to the new consumer flow. One point per item; PASS = 3/3.
 

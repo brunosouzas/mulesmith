@@ -10,7 +10,7 @@
   <name>error-handling-example</name>
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <app.runtime>4.9.5</app.runtime>
+    <app.runtime>4.9.0</app.runtime>
     <mule.maven.plugin.version>4.10.3</mule.maven.plugin.version>
     <munit.version>3.4.0</munit.version>
   </properties>
@@ -28,6 +28,7 @@
         <version>${munit.version}</version>
         <executions><execution><id>test</id><phase>test</phase><goals><goal>test</goal></goals></execution></executions>
         <configuration>
+          <runtimeProduct>MULE</runtimeProduct>
           <runtimeVersion>${app.runtime}</runtimeVersion>
           <!-- A free port for the listener, so a test that calls it through HTTP never clashes with another app. -->
           <dynamicPorts><dynamicPort>http.port</dynamicPort></dynamicPorts>
@@ -41,7 +42,6 @@
     <dependency><groupId>com.mulesoft.munit</groupId><artifactId>munit-tools</artifactId><version>${munit.version}</version><classifier>mule-plugin</classifier><scope>test</scope></dependency>
   </dependencies>
   <repositories>
-    <repository><id>anypoint-exchange-v3</id><url>https://maven.anypoint.mulesoft.com/api/v3/maven</url></repository>
     <repository><id>mulesoft-releases</id><url>https://repository.mulesoft.org/releases/</url></repository>
   </repositories>
   <pluginRepositories>

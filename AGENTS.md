@@ -42,6 +42,7 @@ Docs: README.md, AGENTS.md, docs/, CHANGELOG.md, tooling/evals/README.md, each s
   | A new pattern, or a claim about the skill's value | the full fixed cases with a baseline arm (3 runs per model), which is the only case that needs it |
 
   A failed check gets its cause found and fixed; it does not get another round of the same runs. Report what was run, what was not, and why.
+- **Examples and eval fixtures run on Mule CE** from public repositories: no EE runtime, element (`ee:`), connector or credential. The skills may still name them: users' projects use them.
 - **Never** write credentials, real customer data, real URLs or organisation IDs into fixtures or examples. Synthetic data only.
 
 ## Working conventions
@@ -50,4 +51,4 @@ Docs: README.md, AGENTS.md, docs/, CHANGELOG.md, tooling/evals/README.md, each s
 - Every change goes through a branch and a pull request into `main`, squash-merged.
 - Agents write on GitHub as `brunosouzas-agent`; the maintainer (`brunosouzas`) approves and merges.
 - The agent's token has no `workflow` scope, so changes under `.github/workflows/` are pushed by the maintainer.
-- **CI** (`.github/workflows/ci.yml`) runs on every pull request and on `main` what needs no credentials: `claude plugin validate`, the scripts' unit tests, `tooling/ci/check-docnames-examples.sh` (every example except those in `tooling/ci/docnames-exempt.txt`, which predate the mule-app rules) and `tooling/ci/package-examples.sh` (every example compiled and packaged with MuleSoft's public repositories). The examples' MUnit tests need MuleSoft's EE repository: run `scripts/verify-examples.sh` locally whenever an example changes, as the table above says.
+- **CI** (`.github/workflows/ci.yml`) runs on every pull request and on `main` what needs no credentials: `claude plugin validate`, the scripts' unit tests, `tooling/ci/check-docnames-examples.sh` (every example except those in `tooling/ci/docnames-exempt.txt`, which predate the mule-app rules), `tooling/ci/package-examples.sh` (every example compiled and packaged with MuleSoft's public repositories) and each skill's `scripts/verify-examples.sh` (the examples' MUnit tests). Run the last one locally too whenever an example changes, as the table above says.

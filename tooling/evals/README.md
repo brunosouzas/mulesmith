@@ -33,4 +33,4 @@ Each case has `prompt.md` (verbatim; it never names a pattern), `fixture/` (the 
 
 ## Requirements
 
-Claude Code, Java 17, Maven 3.9.x (3.10.0 breaks `mule-maven-plugin`) and access to the MuleSoft EE repository in `~/.m2/settings.xml`. `JAVA17_HOME` and `MVN` override the paths in `run-build.sh`.
+Claude Code, Java 17 and Maven 3.9.x (3.10.0 breaks `mule-maven-plugin`). The fixtures run on Mule CE from public repositories: no credential and no licence (`run-build.sh` reads `tooling/ci/settings-public.xml`). A project that a run leaves with an Enterprise-only element, such as `ee:transform`, does not build on CE. `JAVA17_HOME` and `MVN` override the paths in `run-build.sh`.

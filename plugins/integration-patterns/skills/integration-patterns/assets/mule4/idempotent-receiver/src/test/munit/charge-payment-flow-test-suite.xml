@@ -3,12 +3,14 @@
       xmlns:munit="http://www.mulesoft.org/schema/mule/munit"
       xmlns:munit-tools="http://www.mulesoft.org/schema/mule/munit-tools"
       xmlns:os="http://www.mulesoft.org/schema/mule/os"
+      xmlns:jms="http://www.mulesoft.org/schema/mule/jms"
       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
       xsi:schemaLocation="
         http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
         http://www.mulesoft.org/schema/mule/munit http://www.mulesoft.org/schema/mule/munit/current/mule-munit.xsd
         http://www.mulesoft.org/schema/mule/munit-tools http://www.mulesoft.org/schema/mule/munit-tools/current/mule-munit-tools.xsd
-        http://www.mulesoft.org/schema/mule/os http://www.mulesoft.org/schema/mule/os/current/mule-os.xsd">
+        http://www.mulesoft.org/schema/mule/os http://www.mulesoft.org/schema/mule/os/current/mule-os.xsd
+        http://www.mulesoft.org/schema/mule/jms http://www.mulesoft.org/schema/mule/jms/current/mule-jms.xsd">
 
   <munit:config name="charge-payment-flow-test-suite.xml"/>
 
@@ -135,6 +137,45 @@
     <munit:validation>
       <munit-tools:assert-that expression="#[vars.outcome]" is='#[MunitTools::equalTo("UNKNOWN")]'/>
       <munit-tools:assert-that expression="#[vars.stored.state]" is='#[MunitTools::equalTo("IN_PROGRESS")]'/>
+    </munit:validation>
+  </munit:test>
+  <!-- Through the broker: a rejected charge is not acknowledged, so the broker delivers the message again
+       and, the key being released, the redelivery calls the API again. After the last redelivery it is in the
+       dead letter queue, because it was published persistent. -->
+  <munit:test name="broker-redelivers-rejected-payment-test">
+    <munit:enable-flow-sources>
+      <munit:enable-flow-source value="payments-requested-consumer-flow"/>
+    </munit:enable-flow-sources>
+    <munit:behavior>
+      <os:clear objectStore="charged-payments-store"/>
+      <munit-tools:mock-when processor="http:request">
+        <munit-tools:with-attributes>
+          <munit-tools:with-attribute attributeName="doc:name" whereValue="Create charge"/>
+        </munit-tools:with-attributes>
+        <munit-tools:then-return>
+          <munit-tools:error typeId="HTTP:BAD_REQUEST"/>
+        </munit-tools:then-return>
+      </munit-tools:mock-when>
+    </munit:behavior>
+    <munit:execution>
+      <!-- jms:publish is non-persistent unless told, and ActiveMQ discards such a message instead of dead-lettering it. -->
+      <jms:publish config-ref="payments-jms-config" destination="${jms.paymentsRequested}" persistentDelivery="true">
+        <jms:message>
+          <jms:body><![CDATA[#[output application/json --- { paymentId: "pay-5", customerId: "c-1", amount: 10.0, currency: "BRL" }]]]></jms:body>
+        </jms:message>
+      </jms:publish>
+      <!-- Waits for the message to reach the dead letter queue, which happens after every redelivery
+           (jms.maxRedelivery, about 1 s apart), so none reaches another test. -->
+      <jms:consume config-ref="payments-jms-config" destination="ActiveMQ.DLQ"
+                   maximumWait="15" maximumWaitUnit="SECONDS" target="deadLettered"/>
+    </munit:execution>
+    <munit:validation>
+      <munit-tools:verify-call processor="http:request" atLeast="2">
+        <munit-tools:with-attributes>
+          <munit-tools:with-attribute attributeName="doc:name" whereValue="Create charge"/>
+        </munit-tools:with-attributes>
+      </munit-tools:verify-call>
+      <munit-tools:assert-that expression="#[vars.deadLettered.paymentId]" is='#[MunitTools::equalTo("pay-5")]'/>
     </munit:validation>
   </munit:test>
 </mule>

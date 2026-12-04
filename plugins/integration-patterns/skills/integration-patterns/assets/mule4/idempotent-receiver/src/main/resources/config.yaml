@@ -1,11 +1,11 @@
 # Synthetic values only.
-mq:
-  url: "https://mq.example.test/api/v1"
-  clientId: "synthetic-client-id"
-  clientSecret: "synthetic-client-secret"
+jms:
+  # The application's broker. The tests replace it with an in-memory one (pom.xml, systemPropertyVariables).
+  brokerUrl: "tcp://broker.example.test:61616"
   paymentsRequested: "payments.requested"
-  # Longer than the slowest POST /charges call, so the broker does not redeliver while it runs.
-  ackTimeoutSeconds: "120"
+  # Redeliveries of a message that was not acknowledged. After the last one ActiveMQ moves a persistent message to its
+  # dead letter queue and, by default, discards a non-persistent one: producers must publish persistent.
+  maxRedelivery: "3"
 payments:
   host: "payments.example.test"
   port: "443"
