@@ -3,14 +3,12 @@
 <mule xmlns="http://www.mulesoft.org/schema/mule/core"
       xmlns:http="http://www.mulesoft.org/schema/mule/http"
       xmlns:apikit="http://www.mulesoft.org/schema/mule/mule-apikit"
-      xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core"
       xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
       xsi:schemaLocation="
         http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
         http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd
-        http://www.mulesoft.org/schema/mule/mule-apikit http://www.mulesoft.org/schema/mule/mule-apikit/current/mule-apikit.xsd
-        http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
+        http://www.mulesoft.org/schema/mule/mule-apikit http://www.mulesoft.org/schema/mule/mule-apikit/current/mule-apikit.xsd">
 
   <flow name="api-main" doc:description="Receives every request under /api, writes the audit start and end, and routes it by the spec.">
     <http:listener config-ref="template-listener-config" path="/api/*" doc:name="Listener">
@@ -36,21 +34,11 @@
   </sub-flow>
 
   <flow name="get:\health-check:template-api-config" doc:description="ACME health check: the API is up.">
-    <ee:transform doc:name="Health check response">
-      <ee:message><ee:set-payload><![CDATA[%dw 2.0
-output application/json
----
-{ status: "UP", app: p('app.name') }]]></ee:set-payload></ee:message>
-    </ee:transform>
+    <set-payload doc:name="Health check response" value='#[output application/json --- { status: "UP", app: p("app.name") }]'/>
   </flow>
 
   <!-- Sample resource of the template, replaced by the API's own resources. -->
   <flow name="get:\templates:template-api-config" doc:description="Sample resource of the template.">
-    <ee:transform doc:name="Sample response">
-      <ee:message><ee:set-payload><![CDATA[%dw 2.0
-output application/json
----
-[{ id: "T-1", name: "sample" }]]]></ee:set-payload></ee:message>
-    </ee:transform>
+    <set-payload doc:name="Sample response" value='#[output application/json --- [{ id: "T-1", name: "sample" }]]'/>
   </flow>
 </mule>

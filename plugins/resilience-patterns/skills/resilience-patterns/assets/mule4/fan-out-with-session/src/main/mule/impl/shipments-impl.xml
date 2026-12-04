@@ -2,12 +2,10 @@
 <!-- A bounded fan-out with a time budget: one search, then one detail call per id, at most shipments.maxItems ids,
      at most shipments.fanOut.maxConcurrency calls at once, and no call started after the request's deadline. -->
 <mule xmlns="http://www.mulesoft.org/schema/mule/core"
-      xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core"
       xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
       xsi:schemaLocation="
-        http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
-        http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
+        http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd">
 
   <sub-flow name="list-shipments" doc:description="Lists vars.shipmentDate's shipments with their details inside the request's time budget; called by shipments-api-main.">
     <choice doc:name="Check the date">
@@ -70,15 +68,12 @@
       </when>
     </choice>
 
-    <ee:transform doc:name="Build the shipments response">
-      <ee:message><ee:set-payload><![CDATA[%dw 2.0
-output application/json
+    <set-payload doc:name="Build the shipments response" value='#[output application/json
 ---
 vars.outcomes map (o) -> {
   id: o.shipment.id,
   status: o.shipment.status,
   carrierReference: o.shipment.reference
-}]]></ee:set-payload></ee:message>
-    </ee:transform>
+}]'/>
   </sub-flow>
 </mule>

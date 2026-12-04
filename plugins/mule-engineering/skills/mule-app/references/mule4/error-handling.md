@@ -1,6 +1,6 @@
 # Verified example: global error handling, properties, logs and a DataWeave module
 
-Project: `${CLAUDE_SKILL_DIR}/assets/mule4/error-handling/` (Mule 4.9.5, HTTP 1.10.3, MUnit 3.4.0). `scripts/verify-examples.sh` builds it and runs its 7 tests. A synthetic customers API: `GET /api/customers/{customerId}` reads a customer from a backend over HTTP and maps it with a DataWeave module.
+Project: `${CLAUDE_SKILL_DIR}/assets/mule4/error-handling/` (Mule CE 4.9.0, HTTP 1.10.3, MUnit 3.4.0). `scripts/verify-examples.sh` builds it and runs its 7 tests. It runs on Mule CE, so its transforms are DataWeave in `set-payload`; a project on the Enterprise runtime keeps its `ee:transform`. A synthetic customers API: `GET /api/customers/{customerId}` reads a customer from a backend over HTTP and maps it with a DataWeave module.
 
 ## What the example leaves out on purpose
 

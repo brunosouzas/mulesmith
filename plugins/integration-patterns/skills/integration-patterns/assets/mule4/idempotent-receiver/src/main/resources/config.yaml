@@ -1,11 +1,10 @@
 # Synthetic values only.
-mq:
-  url: "https://mq.example.test/api/v1"
-  clientId: "synthetic-client-id"
-  clientSecret: "synthetic-client-secret"
+jms:
+  # An in-memory broker inside the app, so the example runs by itself. A real broker: tcp://<host>:61616.
+  brokerUrl: "vm://localhost?broker.persistent=false&broker.useJmx=false"
   paymentsRequested: "payments.requested"
-  # Longer than the slowest POST /charges call, so the broker does not redeliver while it runs.
-  ackTimeoutSeconds: "120"
+  # Redeliveries of a message that was not acknowledged, before the broker moves it to its dead letter queue.
+  maxRedelivery: "3"
 payments:
   host: "payments.example.test"
   port: "443"

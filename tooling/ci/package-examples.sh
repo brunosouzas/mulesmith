@@ -2,7 +2,7 @@
 # Compiles and packages every verified example (plugins/*/skills/*/assets/<platform>/<example>/) without running its
 # tests, with MuleSoft's public repositories only (tooling/ci/settings-public.xml). It catches XML that does not parse
 # or breaks a schema, and a pom that does not resolve; it does not run MUnit, so it does not catch a wrong reference or
-# behaviour: scripts/verify-examples.sh of each skill does, where the EE repository is available.
+# behaviour: scripts/verify-examples.sh of each skill does, on Mule CE, with the same public repositories.
 # Usage: package-examples.sh [maven local repo]. MVN overrides the maven binary. Exit 0 = every example packages.
 set -uo pipefail
 root="$(cd "$(dirname "$0")/../.." && pwd)"

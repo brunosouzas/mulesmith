@@ -13,7 +13,7 @@ One run per arm is the usual size (Opus, 30-60 minutes, about USD 8-12 a run): a
 ## How to run
 
 - Arms: `run-baseline.sh TAPI <n> ...` and `run-plugin.sh TAPI <n> ... <every plugin dir>`. Both pre-approve `mvn`; Claude Code may allow other commands inside the run's folder, the same in both arms.
-  The project's MUnit tests need MuleSoft's EE repository in `~/.m2/settings.xml`, like `verify-examples.sh`.
+  The project runs its MUnit tests on Mule CE from public repositories, like `verify-examples.sh`: no credential.
 - Build: `mvn clean test` in the run's project (E1).
 - Script items: `python3 -I cases/TAPI/grade.py <run project dir>`.
 - Review items: a blind reviewer agent with `cases/TAPI/review-brief.md`, the two projects anonymised, and each run's

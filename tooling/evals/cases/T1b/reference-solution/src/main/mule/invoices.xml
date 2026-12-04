@@ -4,27 +4,26 @@
 <mule xmlns="http://www.mulesoft.org/schema/mule/core"
       xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
       xmlns:http="http://www.mulesoft.org/schema/mule/http"
-      xmlns:anypoint-mq="http://www.mulesoft.org/schema/mule/anypoint-mq"
+      xmlns:jms="http://www.mulesoft.org/schema/mule/jms"
       xmlns:os="http://www.mulesoft.org/schema/mule/os"
       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
       xsi:schemaLocation="
         http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
         http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd
-        http://www.mulesoft.org/schema/mule/anypoint-mq http://www.mulesoft.org/schema/mule/anypoint-mq/current/mule-anypoint-mq.xsd
+        http://www.mulesoft.org/schema/mule/jms http://www.mulesoft.org/schema/mule/jms/current/mule-jms.xsd
         http://www.mulesoft.org/schema/mule/os http://www.mulesoft.org/schema/mule/os/current/mule-os.xsd">
 
-  <!-- Broker side: manual ack, only after the payment's outcome is recorded. A failure nacks, so the broker redelivers. -->
+  <!-- Broker side: manual ack, only after the order's outcome is recorded. A failure recovers the session, so the broker redelivers. -->
   <flow name="orders-created-consumer-flow">
-    <anypoint-mq:subscriber config-ref="orders-mq-config" destination="${mq.ordersCreated}"
-                            acknowledgementMode="MANUAL"
-                            acknowledgementTimeout="${mq.ackTimeoutSeconds}" acknowledgementTimeoutUnit="SECONDS"/>
-    <set-variable variableName="ackToken" value="#[attributes.ackToken]"/>
+    <jms:listener config-ref="orders-jms-config" destination="${jms.ordersCreated}"
+                  ackMode="MANUAL" inboundContentType="application/json"/>
+    <set-variable variableName="ackId" value="#[attributes.ackId]"/>
     <flow-ref name="invoice-order-flow"/>
-    <anypoint-mq:ack config-ref="orders-mq-config" ackToken="#[vars.ackToken]"/>
+    <jms:ack ackId="#[vars.ackId]"/>
     <error-handler>
       <on-error-continue>
-        <logger level="ERROR" message="#['orders.created nacked, orderId=' ++ (vars.orderId default 'unknown') ++ ': ' ++ (error.description default '')]"/>
-        <anypoint-mq:nack config-ref="orders-mq-config" ackToken="#[vars.ackToken]"/>
+        <logger level="ERROR" message="#['orders.created not acknowledged, orderId=' ++ (vars.orderId default 'unknown') ++ ': ' ++ (error.description default '')]"/>
+        <jms:recover-session ackId="#[vars.ackId]"/>
       </on-error-continue>
     </error-handler>
   </flow>

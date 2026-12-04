@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Maven settings for CI: MuleSoft's public repositories only, no credentials. Enough to compile and package every
-     verified example; not enough to run MUnit, whose runtime comes from MuleSoft's EE repository (credentials). -->
+     verified example and to run its MUnit tests, which run on Mule CE. -->
 <settings>
   <profiles>
     <profile>

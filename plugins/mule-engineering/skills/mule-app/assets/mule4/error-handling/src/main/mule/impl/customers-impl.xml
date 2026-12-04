@@ -1,25 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <mule xmlns="http://www.mulesoft.org/schema/mule/core"
       xmlns:http="http://www.mulesoft.org/schema/mule/http"
-      xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core"
       xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
       xsi:schemaLocation="
         http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
-        http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd
-        http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
+        http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd">
 
   <sub-flow name="get-customer" doc:description="Reads one customer from the backend and maps it to the API's shape; called by customers-api-main.">
     <http:request config-ref="customers-backend-config" method="GET" path="/customers/{id}" doc:name="Get customer from backend">
       <error-mapping sourceType="HTTP:NOT_FOUND" targetType="CUSTOMERS:NOT_FOUND"/>
       <http:uri-params>#[{ id: attributes.uriParams.customerId }]</http:uri-params>
     </http:request>
-    <ee:transform doc:name="Build customer response">
-      <ee:message><ee:set-payload><![CDATA[%dw 2.0
-import toCustomer from dwl::customer::CustomerMapping
+    <set-payload doc:name="Build customer response" value='#[import toCustomer from dwl::customer::CustomerMapping
 output application/json
 ---
-toCustomer(payload)]]></ee:set-payload></ee:message>
-    </ee:transform>
+toCustomer(payload)]'/>
   </sub-flow>
 </mule>

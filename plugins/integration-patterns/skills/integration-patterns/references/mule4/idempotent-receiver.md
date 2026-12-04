@@ -2,17 +2,17 @@
 
 The why of each piece is in `../idempotent-receiver.md`. This file is how to build it in Mule 4.
 
-A complete, built and tested Mule 4 project is in `${CLAUDE_SKILL_DIR}/assets/mule4/idempotent-receiver/` (this skill's directory). `scripts/verify-examples.sh` builds it and runs its 4 MUnit tests, and every pitfall listed below was caught by that build. Its domain is a payment charge (`paymentId`, `POST /charges`). Adapt the names, the key and the error types to the flow at hand. Do not copy its domain.
+A complete, built and tested Mule 4 project is in `${CLAUDE_SKILL_DIR}/assets/mule4/idempotent-receiver/` (this skill's directory). `scripts/verify-examples.sh` builds it and runs its 5 MUnit tests on Mule CE (JMS connector, ActiveMQ), and every pitfall listed below was caught by a build. Its domain is a payment charge (`paymentId`, `POST /charges`). Adapt the names, the key and the error types to the flow at hand. Do not copy its domain.
 
 Read these files before writing the flow:
 
 | File | What it shows |
 | --- | --- |
-| `pom.xml` | The `mule-objectstore-connector` dependency (with `<classifier>mule-plugin</classifier>`) next to HTTP and Anypoint MQ |
-| `src/main/mule/global.xml` | The persistent Object Store with a finite `entryTtl`, plus the namespaces and schema locations of `os` |
-| `src/main/mule/payments.xml` | The broker flow (manual ack, ack after done, nack on error) and the processing flow without a source: claim, call, mark done, with both failure branches |
-| `src/test/munit/charge-payment-flow-test-suite.xml` | The 4 tests: duplicate, different keys, a certain failure releases the key, an unknown outcome keeps it |
-| `src/main/resources/config.yaml` | The TTL and ack-timeout properties, with the reasons for their values |
+| `pom.xml` | The `mule-objectstore-connector` dependency (with `<classifier>mule-plugin</classifier>`) next to HTTP and JMS; the ActiveMQ libraries and their `sharedLibraries` entries in `mule-maven-plugin` |
+| `src/main/mule/global.xml` | The persistent Object Store with a finite `entryTtl`, plus the namespaces and schema locations of `os`; the JMS connection with `maxRedelivery` |
+| `src/main/mule/payments.xml` | The broker flow (manual ack, ack after done, session recovery on error) and the processing flow without a source: claim, call, mark done, with both failure branches |
+| `src/test/munit/charge-payment-flow-test-suite.xml` | The 5 tests: duplicate, different keys, a certain failure releases the key, an unknown outcome keeps it, the broker redelivers a rejected message |
+| `src/main/resources/config.yaml` | The broker URL (an in-memory broker, so the example runs by itself) and the TTL, with the reason for its value |
 
 ## Store
 
@@ -30,11 +30,14 @@ Keep the processing logic in a flow without a source (`charge-payment-flow` in t
 
 The compact alternative, `<idempotent-message-validator idExpression="..." objectStore="..."/>`, raises `MULE:DUPLICATE_MESSAGE` on a repeat. It records the key as soon as the event passes, with no state, so it still needs the failure handling below.
 
-With Anypoint MQ, use `acknowledgementMode="MANUAL"` on the subscriber and call `anypoint-mq:ack` only after the entry is `DONE`. Set the `acknowledgementTimeout` longer than the slowest side-effect call, so that the broker does not redeliver while the first delivery is still working.
+With JMS, use `ackMode="MANUAL"` on the listener and call `jms:ack` with `attributes.ackId` only after the entry is `DONE`. On a failure that must be retried, call `jms:recover-session` with the same `ackId`: the broker delivers the message again. With ActiveMQ, set `maxRedelivery` on `jms:factory-configuration`; after that many redeliveries the message goes to the broker's dead letter queue. Set `inboundContentType="application/json"` on the listener when producers may not declare the content type.
 
-## Pitfalls the build catches (all seen in generated code)
+A broker that has an acknowledgement timeout, such as Anypoint MQ (not built by this example), also redelivers while the first delivery is still working: set the timeout longer than the slowest side-effect call.
 
-- `anypoint-mq:ack` and `anypoint-mq:nack` need `config-ref`. Without it, the XSD validation fails.
+## Pitfalls the builds caught
+
+- Without `maxRedelivery`, the connector's ActiveMQ connection allows no redelivery: `jms:recover-session` runs and the message never arrives again, with no error.
+- The JMS connector brings no broker client. Add `activemq-client` (and `activemq-broker` for an in-memory `vm://` broker) as dependencies and list them under `sharedLibraries` of `mule-maven-plugin`; without that, it fails with `ClassNotFoundException: org.apache.activemq.ActiveMQConnectionFactory`.
 - `os:remove` has no `failIfNotPresent` attribute. Only `os:store` takes `failIfPresent`.
 - Using `doc:name` (for example to target an `http:request` from an MUnit mock) needs `xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"` on the `<mule>` element of that file. Without it, the app does not load.
 - Store the key as a Java string: `#[output application/java --- payload.orderId as String]`. A value read from a JSON payload keeps the JSON media type, and string concatenation with it (`'...' ++ vars.key`) fails in loggers.
@@ -43,7 +46,7 @@ With Anypoint MQ, use `acknowledgementMode="MANUAL"` on the subscriber and call 
 
 ## Failure handling in Mule
 
-- **Release the key** in the error handler with `os:remove` (`key` and `objectStore` only), then nack so the broker can redeliver.
+- **Release the key** in the error handler with `os:remove` (`key` and `objectStore` only), then recover the session so the broker redelivers.
 - **A sure rejection** is an `HTTP:BAD_REQUEST` or another `4xx` that the target documents as "not processed".
 - **`HTTP:CONNECTIVITY` is not sure.** Mule reports a refused connection and a connection lost after the request was sent with the same type, so treat it as an unknown outcome unless the flow can tell the two apart.
 
@@ -55,5 +58,6 @@ Use `assets/mule4/idempotent-receiver/src/test/munit/charge-payment-flow-test-su
 - **Different keys:** two different keys, so `times="2"`.
 - **A certain failure releases the key:** the mock raises the error (`<munit-tools:error typeId="HTTP:BAD_REQUEST"/>`). Catch it in a `try` around the `flow-ref`. Then `os:contains` for the key is `false`.
 - **An unknown outcome keeps the key:** the mock raises `HTTP:TIMEOUT`. The key is still stored as `IN_PROGRESS`.
+- **Redelivery through the broker:** enable the consumer flow, mock the call to raise `HTTP:BAD_REQUEST`, publish one message with `jms:publish`, wait until every redelivery has happened (about 1 second each), then `verify-call ... atLeast="2"`. It fails if the flow acknowledges a rejected message.
 
 Run the tests with `mvn clean test` when the environment allows it.
