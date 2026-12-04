@@ -1,4 +1,4 @@
-# AGENTS.md — mulesmith
+# AGENTS.md — tenavu skills
 
 Claude Code plugins for MuleSoft and API engineering. This file is for agents working **on** this repository. Users of the plugins read `README.md`.
 
@@ -18,11 +18,11 @@ Delivery: D this Mac
 Model: 4 install locally
 Integration branch: `main`
 Data: none
-Docs: README.md, AGENTS.md, docs/, CHANGELOG.md, tooling/evals/README.md, each skill's SKILL.md, rules.md and references/ (brunosouzas)
+Docs: README.md, AGENTS.md, docs/, CHANGELOG.md, tooling/evals/README.md, each skill's SKILL.md, rules.md and references/ (brunosouzas); external: the brain vault's 10-personal/projects/workshop/ and 10-personal/projects/mulesoft/tenavu/ (brunosouzas)
 
 - Build: `claude plugin validate .` and `claude plugin validate plugins/<plugin>`
 - Test: the scripts' unit tests, `tooling/ci/check-skill-frontmatter.py`, `tooling/ci/check-docnames-examples.sh` and `tooling/ci/package-examples.sh`, as `.github/workflows/ci.yml` runs them
-- Deliver and verify: `claude plugin marketplace update mulesmith`, then `claude plugin update <plugin>@mulesmith` for each plugin whose version changed; `claude plugin list` shows the new version and no skill name twice
+- Deliver and verify: `claude plugin marketplace update tenavu`, then `claude plugin update <plugin>@tenavu` for each plugin whose version changed; `claude plugin list` shows the new version and no skill name twice
 
 ## Rules for changing a skill
 

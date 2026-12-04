@@ -1,10 +1,10 @@
 {
   "name": "api-first",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "API-first implementation, the public practice: what exists reused first, requirements inventoried and numbered, contract before code, code and tests that trace back to each requirement, and a final check of every requirement. Calls the contract, profile, pattern and platform skills at each step; takes its requirements from whatever spec the team's own process produced.",
   "author": { "name": "Bruno Souza", "url": "https://github.com/brunosouzas" },
-  "homepage": "https://github.com/brunosouzas/mulesmith",
-  "repository": "https://github.com/brunosouzas/mulesmith",
+  "homepage": "https://github.com/tenavu/tenavu-skills",
+  "repository": "https://github.com/tenavu/tenavu-skills",
   "license": "MIT",
   "keywords": ["api-first", "requirements", "traceability", "mulesoft", "mule4", "implementation"]
 }

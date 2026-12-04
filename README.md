@@ -1,8 +1,8 @@
-# Mulesmith
+# tenavu skills
 
 Claude Code plugins for MuleSoft: Mule 4 and the APIs around it. This repository is MuleSoft only; rules for other languages live in a separate public repository, `devfoundry`. They make an agent think about integration problems before it writes code: it checks whether a flow needs a pattern, applies it only when the problem is present, starts each endpoint from a spec that describes it, tests it through HTTP, and follows the project's own conventions.
 
-Mulesmith is not affiliated with MuleSoft or Salesforce. MuleSoft and Mule are trademarks of Salesforce.
+tenavu is not affiliated with MuleSoft or Salesforce. MuleSoft and Mule are trademarks of Salesforce.
 
 | Plugin | What it does |
 | --- | --- |
@@ -28,28 +28,28 @@ Each pattern has a platform-neutral reference and a Mule 4 realization backed by
 
 ## Install
 
-The marketplace is named `mulesmith`. Add it once, then install the plugins you want. Most Mule API work uses all six: `api-first` calls the others at each step.
+The marketplace is named `tenavu`. Add it once, then install the plugins you want. Most Mule API work uses all six: `api-first` calls the others at each step.
 
 ### Claude Code, in the terminal
 
 In a Claude Code session (each `/plugin install` opens the plugin's panel, where you pick the scope and confirm):
 
 ```
-/plugin marketplace add brunosouzas/mulesmith
-/plugin install api-first@mulesmith
-/plugin install integration-patterns@mulesmith
-/plugin install resilience-patterns@mulesmith
-/plugin install engineering-profile@mulesmith
-/plugin install api-contracts@mulesmith
-/plugin install mule-engineering@mulesmith
+/plugin marketplace add tenavu/tenavu-skills
+/plugin install api-first@tenavu
+/plugin install integration-patterns@tenavu
+/plugin install resilience-patterns@tenavu
+/plugin install engineering-profile@tenavu
+/plugin install api-contracts@tenavu
+/plugin install mule-engineering@tenavu
 ```
 
 Or from a shell, with a scope (`user` for every project, `project` to record it in this repository's settings, `local` for this repository only on your machine):
 
 ```bash
-claude plugin marketplace add brunosouzas/mulesmith
+claude plugin marketplace add tenavu/tenavu-skills
 for p in api-first integration-patterns resilience-patterns engineering-profile api-contracts mule-engineering; do
-  claude plugin install "$p@mulesmith" --scope user
+  claude plugin install "$p@tenavu" --scope user
 done
 ```
 
@@ -59,19 +59,19 @@ A plugin installed from a shell loads the next time Claude Code starts, or after
 
 The desktop app's Code tab, the terminal and the VS Code extension read the same settings on one computer, so a plugin installed at user scope in one is there in the others.
 
-1. Add the marketplace once from a terminal: `claude plugin marketplace add brunosouzas/mulesmith`.
-2. Click **+** next to the prompt box, then **Add plugins** (or **Plugins > Browse plugins**), pick a mulesmith plugin and its scope.
+1. Add the marketplace once from a terminal: `claude plugin marketplace add tenavu/tenavu-skills`.
+2. Click **+** next to the prompt box, then **Add plugins** (or **Plugins > Browse plugins**), pick a tenavu plugin and its scope.
 3. **Plugins > Manage plugins** enables, disables or uninstalls them.
 
 Cloud sessions of the desktop app do not get these plugins.
 
 ### VS Code
 
-Type `/plugins` in the Claude Code panel to open **Manage plugins**, add `brunosouzas/mulesmith` on its **Marketplaces** tab, then install each plugin with a scope.
+Type `/plugins` in the Claude Code panel to open **Manage plugins**, add `tenavu/tenavu-skills` on its **Marketplaces** tab, then install each plugin with a scope.
 
 ### claude.ai and Cowork
 
-On a paid plan, **Customize > Plugins > Add > Add marketplace**, then `brunosouzas/mulesmith`. Cowork takes its plugins from the same claude.ai account.
+On a paid plan, **Customize > Plugins > Add > Add marketplace**, then `tenavu/tenavu-skills`. Cowork takes its plugins from the same claude.ai account.
 
 - **In chat** the skills guide the answer, but chat cannot open your project or run its build.
 - **In Cowork** we have not tried a Mule build.
@@ -85,33 +85,47 @@ A project can offer the plugins to everyone who opens it. Add to its `.claude/se
 ```json
 {
   "extraKnownMarketplaces": {
-    "mulesmith": {
-      "source": { "source": "github", "repo": "brunosouzas/mulesmith" }
+    "tenavu": {
+      "source": { "source": "github", "repo": "tenavu/tenavu-skills" }
     }
   },
   "enabledPlugins": {
-    "api-first@mulesmith": true,
-    "integration-patterns@mulesmith": true,
-    "resilience-patterns@mulesmith": true,
-    "engineering-profile@mulesmith": true,
-    "api-contracts@mulesmith": true,
-    "mule-engineering@mulesmith": true
+    "api-first@tenavu": true,
+    "integration-patterns@tenavu": true,
+    "resilience-patterns@tenavu": true,
+    "engineering-profile@tenavu": true,
+    "api-contracts@tenavu": true,
+    "mule-engineering@tenavu": true
   }
 }
 ```
 
-Claude Code registers the marketplace when a contributor trusts the folder. Each contributor still installs the plugins once per clone (`claude plugin install <plugin>@mulesmith --scope project`). To install them for everyone without that step, an organisation uses its managed settings, which take the same two keys.
+Claude Code registers the marketplace when a contributor trusts the folder. Each contributor still installs the plugins once per clone (`claude plugin install <plugin>@tenavu --scope project`). To install them for everyone without that step, an organisation uses its managed settings, which take the same two keys.
 
 ### Update and remove
 
 ```bash
-claude plugin marketplace update mulesmith                 # read the latest versions
-claude plugin update mule-engineering@mulesmith            # then restart, or /reload-plugins
-claude plugin uninstall mule-engineering@mulesmith         # add --scope project if it was installed that way
-claude plugin marketplace remove mulesmith                 # removes the marketplace and all its plugins
+claude plugin marketplace update tenavu              # read the latest versions
+claude plugin update mule-engineering@tenavu         # then restart, or /reload-plugins
+claude plugin uninstall mule-engineering@tenavu      # add --scope project if it was installed that way
+claude plugin marketplace remove tenavu              # removes the marketplace and all its plugins
 ```
 
 Auto-update is off by default for a marketplace like this one; turn it on in `/plugin` > **Marketplaces**. What changed in each version is in [CHANGELOG.md](CHANGELOG.md).
+
+### Coming from mulesmith
+
+This marketplace was named `mulesmith` (repository `brunosouzas/mulesmith`, which GitHub now redirects here). An existing install keeps working and keeps updating under the old name, as `<plugin>@mulesmith`. To move to the new name, remove the old marketplace and add this one:
+
+```bash
+claude plugin marketplace remove mulesmith           # also uninstalls its plugins
+claude plugin marketplace add tenavu/tenavu-skills
+for p in api-first integration-patterns resilience-patterns engineering-profile api-contracts mule-engineering; do
+  claude plugin install "$p@tenavu" --scope user     # or the scope you had: project or local
+done
+```
+
+Removing the marketplace uninstalls its plugins from every scope, so reinstall each one with the scope it had (`claude plugin list` shows it before you remove). In a project that declares the marketplace in `.claude/settings.json`, rename the `mulesmith` key of `extraKnownMarketplaces` to `tenavu`, point it at `tenavu/tenavu-skills`, and change each `<plugin>@mulesmith` in `enabledPlugins` to `<plugin>@tenavu`. Profiles and packs with `apiVersion: mulesmith/v1` are still read; new ones use `tenavu/v1`.
 
 ## Use
 
@@ -139,13 +153,13 @@ Smaller asks work too: "review this flow", "this API hangs when the scoring serv
 
 ## Your own layer: rules, agents and process
 
-Mulesmith is the public layer: skills that hold practices, each rule with an ID (`MERR-3`, `MUNIT-5`, `CON-2`), and examples that build. What is yours, or your company's, goes in a **private layer on top**, without forking or editing a public skill:
+The tenavu skills are the public layer: skills that hold practices, each rule with an ID (`MERR-3`, `MUNIT-5`, `CON-2`), and examples that build. What is yours, or your company's, goes in a **private layer on top**, without forking or editing a public skill:
 
-| Piece | What it is | Where it lives | How it uses mulesmith |
+| Piece | What it is | Where it lives | How it uses the tenavu skills |
 | --- | --- | --- | --- |
 | **Rules** | your conventions: names, rules of your own, public rules changed or turned off | a rules pack in a private repository of its own, brought into each project as `engineering/packs/<name>/` | the project's `engineering/profile.yaml` lists the pack; the skills that hold rules read the result |
-| **Agents** | who does the work: a developer, a reviewer, with their model, tools and permissions | `.claude/agents/` of a project, `~/.claude/agents/`, or a private plugin | each agent preloads the mulesmith skills it needs |
-| **Process** | how a change runs end to end: proposal, design review, approvals, pull requests, delivery | a skill in a private plugin, or your team's `AGENTS.md` and `CLAUDE.md` | it calls the mulesmith skills at each step |
+| **Agents** | who does the work: a developer, a reviewer, with their model, tools and permissions | `.claude/agents/` of a project, `~/.claude/agents/`, or a private plugin | each agent preloads the tenavu skills it needs |
+| **Process** | how a change runs end to end: proposal, design review, approvals, pull requests, delivery | a skill in a private plugin, or your team's `AGENTS.md` and `CLAUDE.md` | it calls the tenavu skills at each step |
 
 Skills are public because they are capabilities; agents, process and company rules are private because they differ per person and per company. [`docs/scope.md`](docs/scope.md) gives the reasons.
 
@@ -187,7 +201,7 @@ The pack must end up inside the project: the resolver refuses a pack outside it.
 A company pack, `engineering/packs/acme-mule/pack.yaml`:
 
 ```yaml
-apiVersion: mulesmith/v1
+apiVersion: tenavu/v1
 kind: RulesPack
 name: acme-mule
 version: 1.0.0
@@ -219,7 +233,7 @@ rules:
 The project lists its packs in order (a later one wins) and adds its own choices:
 
 ```yaml
-apiVersion: mulesmith/v1
+apiVersion: tenavu/v1
 kind: EngineeringProfile
 name: catalog-team
 extends:
@@ -255,7 +269,7 @@ It prints the layers, every rule a pack or the project changed, the rules of cla
 
 ### Agents
 
-An agent is a Markdown file with its instructions, and its `skills:` list loads mulesmith skills at start. A synthetic company developer, `.claude/agents/acme-mule-developer.md`:
+An agent is a Markdown file with its instructions, and its `skills:` list loads tenavu skills at start. A synthetic company developer, `.claude/agents/acme-mule-developer.md`:
 
 ```markdown
 ---
@@ -281,17 +295,17 @@ Open the pull request with ACME's template; never merge it.
 
 The skills bring the practices and the project's rules; the agent adds what is yours: the model, its tools, and where its work stops.
 
-- **mulesmith must be installed too.** A skill missing from `skills:` is skipped with only a warning in the debug log, so the agent would run without the practices.
+- **The tenavu plugins must be installed too.** A skill missing from `skills:` is skipped with only a warning in the debug log, so the agent would run without the practices.
 - **The prompt is not a gate.** "Never merge" in the prompt is an instruction, not a block. To enforce it, give the agent a `tools` list, or use permissions and branch protection.
 - **Agents from a plugin have limits.** They ignore `permissionMode`, `hooks` and `mcpServers`; keep the agent in `.claude/agents/` when it needs those.
 
 ### Process
 
-A process is the order of a change and its gates, for example: proposal, design review, implementation, code review, approval, merge, delivery. Write it as a skill of your own (`acme-change-flow`), and at each step name the mulesmith skill or the agent that does it: implementation is the `acme-mule-developer` agent (`acme-engineering:acme-mule-developer` when it comes from a plugin), the contract is `api-contracts:api-contract`, the design review checks the patterns with `integration-patterns` and `resilience-patterns`. mulesmith takes its requirements from wherever your process puts them (a spec-driven change, a `design.md`, requirement documents) and never asks for a process of its own.
+A process is the order of a change and its gates, for example: proposal, design review, implementation, code review, approval, merge, delivery. Write it as a skill of your own (`acme-change-flow`), and at each step name the tenavu skill or the agent that does it: implementation is the `acme-mule-developer` agent (`acme-engineering:acme-mule-developer` when it comes from a plugin), the contract is `api-contracts:api-contract`, the design review checks the patterns with `integration-patterns` and `resilience-patterns`. The tenavu skills take their requirements from wherever your process puts them (a spec-driven change, a `design.md`, requirement documents) and never ask for a process of its own.
 
 ### Where the private layer lives
 
-Keep the agents and the process in a private repository with the same layout as this one: a `.claude-plugin/marketplace.json` and a plugin with `skills/` (the process) and `agents/`. Install it like mulesmith; the part after `@` is the `name` in your `marketplace.json`:
+Keep the agents and the process in a private repository with the same layout as this one: a `.claude-plugin/marketplace.json` and a plugin with `skills/` (the process) and `agents/`. Install it like this marketplace; the part after `@` is the `name` in your `marketplace.json`:
 
 ```bash
 claude plugin marketplace add your-company/engineering-private
@@ -330,7 +344,7 @@ These plugins come out of a proof of concept with fixed cases, a baseline arm wi
 
 ## Scope
 
-`docs/scope.md` says what mulesmith is and is not: public MuleSoft skills here, personal and company rules and agents in private layers on top. Other languages go to `devfoundry`, a separate repository.
+`docs/scope.md` says what the tenavu skills are and are not: public MuleSoft skills here, personal and company rules and agents in private layers on top. Other languages go to `devfoundry`, a separate repository.
 
 ## How this repository is built
 

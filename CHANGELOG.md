@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+Renamed from mulesmith to **tenavu**, the family name of the maintainer's Mule products: a product name may not carry a recognisable part of a Salesforce mark (MULE). The marketplace is now `tenavu` and the repository `tenavu/tenavu-skills` (GitHub redirects `brunosouzas/mulesmith`); plugin and skill names are unchanged. An existing install keeps working under `@mulesmith`; the README's "Coming from mulesmith" says how to move. The profile `apiVersion` is now `tenavu/v1`; `mulesmith/v1` is still read.
+
+| Plugin | Version | What changed |
+| --- | --- | --- |
+| `engineering-profile` | 1.1.0 | `resolve-profile.py` reads `apiVersion: tenavu/v1` and still reads `mulesmith/v1`; the docs and the eval fixtures write `tenavu/v1` |
+| `api-contracts`, `api-first`, `integration-patterns`, `mule-engineering`, `resilience-patterns` | 1.1.2, 1.0.2, 1.0.4, 1.2.3, 1.2.2 | The homepage and repository in the manifest, and the project's name in the rules' prose |
+
 The verified examples and the eval fixtures run on Mule CE (4.9.0) from public repositories: no Enterprise runtime, element, connector or Maven credential. CI can now run the examples' MUnit tests.
 
 | Plugin | Version | What changed |
