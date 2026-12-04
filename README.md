@@ -121,11 +121,11 @@ This marketplace was named `mulesmith` (repository `brunosouzas/mulesmith`, whic
 claude plugin marketplace remove mulesmith           # also uninstalls its plugins
 claude plugin marketplace add tenavu/tenavu-skills
 for p in api-first integration-patterns resilience-patterns engineering-profile api-contracts mule-engineering; do
-  claude plugin install "$p@tenavu" --scope user
+  claude plugin install "$p@tenavu" --scope user     # or the scope you had: project or local
 done
 ```
 
-In a project that declares the marketplace in `.claude/settings.json`, rename the `mulesmith` key of `extraKnownMarketplaces` to `tenavu`, point it at `tenavu/tenavu-skills`, and change each `<plugin>@mulesmith` in `enabledPlugins` to `<plugin>@tenavu`. Profiles and packs with `apiVersion: mulesmith/v1` are still read; new ones use `tenavu/v1`.
+Removing the marketplace uninstalls its plugins from every scope, so reinstall each one with the scope it had (`claude plugin list` shows it before you remove). In a project that declares the marketplace in `.claude/settings.json`, rename the `mulesmith` key of `extraKnownMarketplaces` to `tenavu`, point it at `tenavu/tenavu-skills`, and change each `<plugin>@mulesmith` in `enabledPlugins` to `<plugin>@tenavu`. Profiles and packs with `apiVersion: mulesmith/v1` are still read; new ones use `tenavu/v1`.
 
 ## Use
 
@@ -301,7 +301,7 @@ The skills bring the practices and the project's rules; the agent adds what is y
 
 ### Process
 
-A process is the order of a change and its gates, for example: proposal, design review, implementation, code review, approval, merge, delivery. Write it as a skill of your own (`acme-change-flow`), and at each step name the tenavu skill or the agent that does it: implementation is the `acme-mule-developer` agent (`acme-engineering:acme-mule-developer` when it comes from a plugin), the contract is `api-contracts:api-contract`, the design review checks the patterns with `integration-patterns` and `resilience-patterns`. The tenavu skills take their requirements from wherever your process puts them (a spec-driven change, a `design.md`, requirement documents) and never asks for a process of its own.
+A process is the order of a change and its gates, for example: proposal, design review, implementation, code review, approval, merge, delivery. Write it as a skill of your own (`acme-change-flow`), and at each step name the tenavu skill or the agent that does it: implementation is the `acme-mule-developer` agent (`acme-engineering:acme-mule-developer` when it comes from a plugin), the contract is `api-contracts:api-contract`, the design review checks the patterns with `integration-patterns` and `resilience-patterns`. The tenavu skills take their requirements from wherever your process puts them (a spec-driven change, a `design.md`, requirement documents) and never ask for a process of its own.
 
 ### Where the private layer lives
 
