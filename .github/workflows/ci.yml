@@ -1,8 +1,7 @@
 name: CI
 
-# The checks that need no credentials: the plugin manifests, the scripts' unit tests, the display-name check on the
-# examples, and every verified example compiled and packaged with MuleSoft's public repositories. The examples' MUnit
-# tests need MuleSoft's EE repository and run locally (scripts/verify-examples.sh of each skill).
+# No credentials: the plugin manifests, the scripts' unit tests, the display-name check on the examples, and every
+# verified example compiled, packaged and tested (MUnit, on Mule CE) with MuleSoft's public repositories.
 on:
   pull_request:
   push:
@@ -59,7 +58,7 @@ jobs:
 
   examples:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 45
     env:
       MAVEN_VERSION: 3.9.15
       # Maven 3.10 breaks the Mule Maven plugins (mule-app BUILD-1): pin 3.9.x and check the download.
@@ -82,3 +81,14 @@ jobs:
 
       - name: Compile and package every example
         run: bash tooling/ci/package-examples.sh "$RUNNER_TEMP/m2"
+
+      - name: MUnit tests of every example
+        run: |
+          set -uo pipefail
+          export MAVEN_ARGS="-s $GITHUB_WORKSPACE/tooling/ci/settings-public.xml -Dmaven.repo.local=$RUNNER_TEMP/m2 -Dmaven.wagon.http.retryHandler.count=3"
+          rc=0
+          for script in plugins/*/skills/*/scripts/verify-examples.sh; do
+            logs="$RUNNER_TEMP/logs/$(basename "$(dirname "$(dirname "$script")")")"
+            bash "$script" "$logs" || { rc=1; tail -n 60 "$logs"/*.log; }
+          done
+          exit "$rc"
