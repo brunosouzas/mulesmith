@@ -140,7 +140,8 @@
     </munit:validation>
   </munit:test>
   <!-- Through the broker: a rejected charge is not acknowledged, so the broker delivers the message again
-       and, the key being released, the redelivery calls the API again. -->
+       and, the key being released, the redelivery calls the API again. After the last redelivery it is in the
+       dead letter queue, because it was published persistent. -->
   <munit:test name="broker-redelivers-rejected-payment-test">
     <munit:enable-flow-sources>
       <munit:enable-flow-source value="payments-requested-consumer-flow"/>
@@ -157,13 +158,16 @@
       </munit-tools:mock-when>
     </munit:behavior>
     <munit:execution>
-      <jms:publish config-ref="payments-jms-config" destination="${jms.paymentsRequested}">
+      <!-- jms:publish is non-persistent unless told, and ActiveMQ discards such a message instead of dead-lettering it. -->
+      <jms:publish config-ref="payments-jms-config" destination="${jms.paymentsRequested}" persistentDelivery="true">
         <jms:message>
           <jms:body><![CDATA[#[output application/json --- { paymentId: "pay-5", customerId: "c-1", amount: 10.0, currency: "BRL" }]]]></jms:body>
         </jms:message>
       </jms:publish>
-      <!-- Long enough for every redelivery (jms.maxRedelivery, about 1 s apart), so none reaches another test. -->
-      <munit-tools:sleep time="6" timeUnit="SECONDS"/>
+      <!-- Waits for the message to reach the dead letter queue, which happens after every redelivery
+           (jms.maxRedelivery, about 1 s apart), so none reaches another test. -->
+      <jms:consume config-ref="payments-jms-config" destination="ActiveMQ.DLQ"
+                   maximumWait="15" maximumWaitUnit="SECONDS" target="deadLettered"/>
     </munit:execution>
     <munit:validation>
       <munit-tools:verify-call processor="http:request" atLeast="2">
@@ -171,6 +175,7 @@
           <munit-tools:with-attribute attributeName="doc:name" whereValue="Create charge"/>
         </munit-tools:with-attributes>
       </munit-tools:verify-call>
+      <munit-tools:assert-that expression="#[vars.deadLettered.paymentId]" is='#[MunitTools::equalTo("pay-5")]'/>
     </munit:validation>
   </munit:test>
 </mule>

@@ -10,7 +10,7 @@ The verified examples and the eval fixtures run on Mule CE (4.9.0) from public r
 | `mule-engineering` | 1.2.2 | The examples' transforms are DataWeave in `set-payload`; `app.runtime` 4.9.0, `requiredProduct` `MULE`, no Anypoint Exchange repository in the poms |
 | `resilience-patterns` | 1.2.1 | The same changes to its two examples |
 
-In `tooling/evals`, the fixtures and reference solutions changed the same way; case T1b's queue, prompt and rubric name ActiveMQ (JMS) instead of Anypoint MQ, so its runs are not comparable with earlier ones.
+In `tooling/evals`, the fixtures and reference solutions changed the same way; case T1b's queue, prompt and rubric name ActiveMQ (JMS) instead of Anypoint MQ. The fixtures of every case that has one (T1b, T2, T3b, T5, T6, T8, T9, TAPI) now declare Mule CE, so no run of these cases is comparable with earlier ones.
 
 `mule-engineering` 1.2.1: the descriptions of `mule-app`, `dataweave`, `munit` and `mule-sdk` no longer say they supersede the skills of brunosouzas/agent-skills, which is archived; `docs/scope.md` no longer points delivery to its `delivery` plugin.
 

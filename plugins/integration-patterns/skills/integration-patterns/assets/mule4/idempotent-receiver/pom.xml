@@ -33,7 +33,14 @@
         <artifactId>munit-maven-plugin</artifactId>
         <version>${munit.version}</version>
         <executions><execution><id>test</id><phase>test</phase><goals><goal>test</goal></goals></execution></executions>
-        <configuration><runtimeProduct>MULE</runtimeProduct><runtimeVersion>${app.runtime}</runtimeVersion></configuration>
+        <configuration>
+          <runtimeProduct>MULE</runtimeProduct>
+          <runtimeVersion>${app.runtime}</runtimeVersion>
+          <!-- Tests only: an in-memory broker inside the app instead of the one config.yaml names, so they run by themselves. -->
+          <systemPropertyVariables>
+            <jms.brokerUrl>vm://localhost?broker.persistent=false&amp;broker.useJmx=false</jms.brokerUrl>
+          </systemPropertyVariables>
+        </configuration>
       </plugin>
     </plugins>
   </build>
@@ -41,8 +48,8 @@
     <dependency><groupId>org.mule.connectors</groupId><artifactId>mule-http-connector</artifactId><version>1.10.3</version><classifier>mule-plugin</classifier></dependency>
     <dependency><groupId>org.mule.connectors</groupId><artifactId>mule-jms-connector</artifactId><version>1.10.3</version><classifier>mule-plugin</classifier></dependency>
     <dependency><groupId>org.apache.activemq</groupId><artifactId>activemq-client</artifactId><version>${activemq.version}</version></dependency>
-    <!-- Only for the in-memory broker (vm://) the example and its tests run on; an application with its own broker needs the client alone. -->
-    <dependency><groupId>org.apache.activemq</groupId><artifactId>activemq-broker</artifactId><version>${activemq.version}</version></dependency>
+    <!-- Test scope: only for the tests' in-memory broker. Against its own broker the application ships the client alone. -->
+    <dependency><groupId>org.apache.activemq</groupId><artifactId>activemq-broker</artifactId><version>${activemq.version}</version><scope>test</scope></dependency>
     <!-- The dedup store. -->
     <dependency><groupId>org.mule.connectors</groupId><artifactId>mule-objectstore-connector</artifactId><version>1.2.2</version><classifier>mule-plugin</classifier></dependency>
     <dependency><groupId>com.mulesoft.munit</groupId><artifactId>munit-runner</artifactId><version>${munit.version}</version><classifier>mule-plugin</classifier><scope>test</scope></dependency>

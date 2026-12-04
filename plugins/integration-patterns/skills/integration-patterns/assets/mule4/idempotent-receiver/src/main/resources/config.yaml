@@ -1,9 +1,10 @@
 # Synthetic values only.
 jms:
-  # An in-memory broker inside the app, so the example runs by itself. A real broker: tcp://<host>:61616.
-  brokerUrl: "vm://localhost?broker.persistent=false&broker.useJmx=false"
+  # The application's broker. The tests replace it with an in-memory one (pom.xml, systemPropertyVariables).
+  brokerUrl: "tcp://broker.example.test:61616"
   paymentsRequested: "payments.requested"
-  # Redeliveries of a message that was not acknowledged, before the broker moves it to its dead letter queue.
+  # Redeliveries of a message that was not acknowledged. After the last one ActiveMQ moves a persistent message to its
+  # dead letter queue and, by default, discards a non-persistent one: producers must publish persistent.
   maxRedelivery: "3"
 payments:
   host: "payments.example.test"
