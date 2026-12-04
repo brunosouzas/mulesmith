@@ -1,7 +1,7 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
-  "name": "mulesmith",
-  "description": "Mulesmith: Claude Code plugins for MuleSoft and API engineering: integration and resilience patterns, API contracts, Mule engineering rules and project profiles.",
+  "name": "tenavu",
+  "description": "tenavu: Claude Code plugins for MuleSoft and API engineering: integration and resilience patterns, API contracts, Mule engineering rules and project profiles.",
   "owner": {
     "name": "Bruno Souza",
     "url": "https://github.com/brunosouzas"
@@ -15,7 +15,7 @@
       },
       "source": "./plugins/api-first",
       "category": "development",
-      "homepage": "https://github.com/brunosouzas/mulesmith/tree/main/plugins/api-first"
+      "homepage": "https://github.com/tenavu/tenavu-skills/tree/main/plugins/api-first"
     },
     {
       "name": "integration-patterns",
@@ -25,7 +25,7 @@
       },
       "source": "./plugins/integration-patterns",
       "category": "development",
-      "homepage": "https://github.com/brunosouzas/mulesmith/tree/main/plugins/integration-patterns"
+      "homepage": "https://github.com/tenavu/tenavu-skills/tree/main/plugins/integration-patterns"
     },
     {
       "name": "resilience-patterns",
@@ -35,7 +35,7 @@
       },
       "source": "./plugins/resilience-patterns",
       "category": "development",
-      "homepage": "https://github.com/brunosouzas/mulesmith/tree/main/plugins/resilience-patterns"
+      "homepage": "https://github.com/tenavu/tenavu-skills/tree/main/plugins/resilience-patterns"
     },
     {
       "name": "engineering-profile",
@@ -45,7 +45,7 @@
       },
       "source": "./plugins/engineering-profile",
       "category": "development",
-      "homepage": "https://github.com/brunosouzas/mulesmith/tree/main/plugins/engineering-profile"
+      "homepage": "https://github.com/tenavu/tenavu-skills/tree/main/plugins/engineering-profile"
     },
     {
       "name": "api-contracts",
@@ -55,7 +55,7 @@
       },
       "source": "./plugins/api-contracts",
       "category": "development",
-      "homepage": "https://github.com/brunosouzas/mulesmith/tree/main/plugins/api-contracts"
+      "homepage": "https://github.com/tenavu/tenavu-skills/tree/main/plugins/api-contracts"
     },
     {
       "name": "mule-engineering",
@@ -65,7 +65,7 @@
       },
       "source": "./plugins/mule-engineering",
       "category": "development",
-      "homepage": "https://github.com/brunosouzas/mulesmith/tree/main/plugins/mule-engineering"
+      "homepage": "https://github.com/tenavu/tenavu-skills/tree/main/plugins/mule-engineering"
     }
   ]
 }

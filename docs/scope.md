@@ -1,16 +1,16 @@
 # Scope
 
-What Mulesmith is, what it is not, and what is left. Agreed with the maintainer on 2026-11-18. A change to this scope is a pull request to this file.
+What the tenavu skills are, what they are not, and what is left. Agreed with the maintainer on 2026-11-18. A change to this scope is a pull request to this file.
 
 ## The idea in one paragraph
 
-Mulesmith is a public set of **skills**, packaged as Claude Code plugins, for **MuleSoft only**. The skills are reusable by anyone: each one says what to do, holds the rules, and backs its code with examples that build and pass their tests. People and companies put their **own rules and agents** on top, in their own private layer, without editing the public skills. It covers: API-first implementation (contract, code, unit tests), API design, and integration patterns.
+This repository is a public set of **skills**, packaged as Claude Code plugins, for **MuleSoft only**. The skills are reusable by anyone: each one says what to do, holds the rules, and backs its code with examples that build and pass their tests. People and companies put their **own rules and agents** on top, in their own private layer, without editing the public skills. It covers: API-first implementation (contract, code, unit tests), API design, and integration patterns.
 
 ## Three layers
 
 | Layer | Where it lives | What it holds |
 | --- | --- | --- |
-| **Public** | this repository, `mulesmith` | Skills and their verified examples: the public practices MuleSoft itself publishes (API-first, API-led), API contracts, Mule code, MUnit, API design, integration and resilience patterns. The profile mechanism that lets the other layers override rules. |
+| **Public** | this repository, `tenavu-skills` | Skills and their verified examples: the public practices MuleSoft itself publishes (API-first, API-led), API contracts, Mule code, MUnit, API design, integration and resilience patterns. The profile mechanism that lets the other layers override rules. |
 | **Personal** | the maintainer's own kit or a private repository | His agents (developer, reviewer), his MuleSoft rules as a rules pack, his own end-to-end process: spec-driven development, design reviews, approvals and delivery. |
 | **Company** | the company's private repository or marketplace | The company's agents, process and corporate rules (logger, error handler, project template, approved modules), named by the project's `engineering/profile.yaml`. |
 
@@ -25,9 +25,9 @@ The public layer never holds personal or company material, and never client data
 
 ## Repository
 
-- One monorepo for every mulesmith skill that becomes a plugin: one plugin per domain, technical names with no brand (`api-contracts`, `mule-engineering`).
+- One monorepo for every tenavu skill that becomes a plugin: one plugin per domain, technical names with no brand (`api-contracts`, `mule-engineering`).
 - Platform-neutral skills (`integration-patterns`, `resilience-patterns`, `api-contracts`) keep the platform in a subfolder (`references/mule4/`, `assets/mule4/`).
-- MuleSoft only. Other languages do not join this repository: they go to a separate public repository, `devfoundry`, which promises **rules only** (rules with IDs and no verified examples, no profile and no measurement). Mulesmith keeps the profile mechanism, the verified examples and the measurement.
+- MuleSoft only. Other languages do not join this repository: they go to a separate public repository, `devfoundry`, which promises **rules only** (rules with IDs and no verified examples, no profile and no measurement). The tenavu skills keep the profile mechanism, the verified examples and the measurement.
 
 ## In scope (MuleSoft only)
 

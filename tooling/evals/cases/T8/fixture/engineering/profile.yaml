@@ -1,5 +1,5 @@
 # The catalog team's profile: ACME's company pack, plus one team choice.
-apiVersion: mulesmith/v1
+apiVersion: tenavu/v1
 kind: EngineeringProfile
 name: catalog-team
 extends:

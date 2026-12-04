@@ -1,4 +1,4 @@
-apiVersion: mulesmith/v1
+apiVersion: tenavu/v1
 kind: EngineeringProfile
 name: catalog-team
 extends:
