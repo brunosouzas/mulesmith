@@ -42,7 +42,7 @@ A failed call inside a parallel fan-out usually surfaces as the framework's comp
 ## The test
 
 - **The bound:** a search with `maxItems + 1` results is refused, and no detail call is made.
-- **The budget:** with the deadline already in the past, no detail call is made and the request ends with the timeout error; and a deadline that passes during the retries of one call stops them. Do not wait on purpose in a test: put the deadline in the past, or just ahead of a delay the flow already has.
+- **The budget:** with the deadline already in the past, no detail call is made and the request ends with the timeout error; and a deadline that passes during the retries of one call stops them. Never let a short deadline race the work done before the call under test, which a slow machine stretches. Put the deadline in the past; to make it pass during a call, set it seconds ahead and hold that call until it has passed (in MUnit, a spy that sleeps before the call).
 - **The happy path:** every item is read and returned.
 
 ## Realization per platform

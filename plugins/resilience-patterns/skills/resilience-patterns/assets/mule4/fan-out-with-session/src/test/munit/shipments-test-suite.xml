@@ -13,8 +13,8 @@
         http://www.mulesoft.org/schema/mule/os http://www.mulesoft.org/schema/mule/os/current/mule-os.xsd">
 
   <!-- The carrier is mocked by doc:name: "Log in to carrier", "Search carrier shipments", "Get carrier shipment".
-       The budget is tested with a deadline already in the past; only deadline-stops-the-retries-test waits for
-       time to pass. -->
+       The budget is tested with a deadline already in the past; only deadline-stops-the-retries-test waits on
+       purpose (the other retry tests only go through the flow's own delays). -->
   <munit:config name="shipments-test-suite.xml"/>
 
   <http:request-config name="test-client-config">
@@ -320,9 +320,9 @@
   </munit:test>
 
   <!-- The budget holds across retries: a deadline that passes during the first attempt stops the retries. The spy
-       holds that attempt for as long as the whole budget (5 s), so the deadline has passed when it fails, however fast
-       the machine is. The deadline stays far ahead of the login and the search: a short one (150 ms) could pass before
-       the first attempt on a slow runner, and then no shipment was read at all. -->
+       holds that attempt for as long as the test's deadline (5 s), so the deadline has passed when the attempt fails,
+       however fast the machine is. The one limit left: the login and the search must take less than 5 s, or no shipment
+       is read at all (a 150 ms deadline here failed that way on a slow CI runner). -->
   <munit:test name="deadline-stops-the-retries-test">
     <munit:behavior>
       <os:clear objectStore="carrier-session-store"/>
