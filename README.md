@@ -410,6 +410,8 @@ The skills write rules into code that ships, in a domain where a model can be co
    - it runs every example's MUnit tests on Mule CE.
 
    All of it comes from public repositories, with no credential.
+
+   A Maven run that takes more than 15 minutes there, or is still going 40 minutes into the job, is stopped, and the log gets its thread dumps and output (`tooling/ci/mvn-watchdog.sh`).
 3. **Fixed eval cases** (`tooling/evals/cases/`) check that the agent behaves differently *because of* the skill. A case runs in two arms, from the same synthetic project and the same prompt, 3 runs per model in each arm:
    - **baseline:** Claude Code with no plugins;
    - **plugin:** the same, with the plugins.
