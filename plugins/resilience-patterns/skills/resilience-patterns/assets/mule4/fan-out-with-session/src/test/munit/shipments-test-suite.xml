@@ -13,8 +13,8 @@
         http://www.mulesoft.org/schema/mule/os http://www.mulesoft.org/schema/mule/os/current/mule-os.xsd">
 
   <!-- The carrier is mocked by doc:name: "Log in to carrier", "Search carrier shipments", "Get carrier shipment".
-       The budget is tested with a
-       deadline already in the past; only the deadline-between-retries test waits for time to pass. -->
+       The budget is tested with a deadline already in the past; only deadline-stops-the-retries-test waits for
+       time to pass. -->
   <munit:config name="shipments-test-suite.xml"/>
 
   <http:request-config name="test-client-config">
