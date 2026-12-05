@@ -32,7 +32,7 @@ State the worst case: `(attempts) x (connection timeout + response timeout) + (a
 
 - **A transient failure is retried, then fails cleanly:** the dependency fails every attempt; it is called exactly `maxRetries + 1` times and the caller gets the defined error.
 - **A permanent failure is not retried:** a `404` is called once.
-- **The budget holds across retries:** a deadline that passes between two attempts stops the retries.
+- **The budget holds across retries:** a deadline that has passed by the next attempt stops the retries.
 
 ## Realization per platform
 

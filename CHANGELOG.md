@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+`resilience-patterns` 1.2.3: the fan-out example's `deadline-stops-the-retries-test` failed on a slow machine, where its 150 ms deadline could pass during the login and the search, before the first shipment read. The deadline is now 5 s ahead and a spy holds the first attempt for 5 s, so only a login and search slower than 5 s would fail it. The testing advice in `bounded-fan-out.md` and `retry.md` says the same. The flows are unchanged.
+
 Renamed from mulesmith to **tenavu**, the family name of the maintainer's Mule products: a product name may not carry a recognisable part of a Salesforce mark (MULE). The marketplace is now `tenavu` and the repository `tenavu/tenavu-skills` (GitHub redirects `brunosouzas/mulesmith`); plugin and skill names are unchanged. An existing install keeps working under `@mulesmith`; the README's "Coming from mulesmith" says how to move. The profile `apiVersion` is now `tenavu/v1`; `mulesmith/v1` is still read.
 
 | Plugin | Version | What changed |

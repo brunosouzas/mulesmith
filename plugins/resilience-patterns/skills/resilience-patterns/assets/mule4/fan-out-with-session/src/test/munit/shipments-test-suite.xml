@@ -13,7 +13,8 @@
         http://www.mulesoft.org/schema/mule/os http://www.mulesoft.org/schema/mule/os/current/mule-os.xsd">
 
   <!-- The carrier is mocked by doc:name: "Log in to carrier", "Search carrier shipments", "Get carrier shipment".
-       Time is never waited for: the budget is tested with a deadline already in the past. -->
+       The budget is tested with a deadline already in the past; only deadline-stops-the-retries-test waits on
+       purpose (the other retry tests only go through the flow's own delays). -->
   <munit:config name="shipments-test-suite.xml"/>
 
   <http:request-config name="test-client-config">
@@ -318,9 +319,10 @@
     </munit:validation>
   </munit:test>
 
-  <!-- The budget holds across retries: a deadline that passes during the delay between two attempts stops the retries.
-       The only real time here is the retry delay (200 ms); the deadline sits 150 ms ahead, so the first attempt runs
-       and the second does not. -->
+  <!-- The budget holds across retries: a deadline that passes during the first attempt stops the retries. The spy
+       holds that attempt for as long as the test's deadline (5 s), so the deadline has passed when the attempt fails,
+       however fast the machine is. The one limit left: the login and the search must take less than 5 s, or no shipment
+       is read at all (a 150 ms deadline here failed that way on a slow CI runner). -->
   <munit:test name="deadline-stops-the-retries-test">
     <munit:behavior>
       <os:clear objectStore="carrier-session-store"/>
@@ -336,10 +338,14 @@
         <munit-tools:with-attributes><munit-tools:with-attribute attributeName="doc:name" whereValue="Get carrier shipment"/></munit-tools:with-attributes>
         <munit-tools:then-return><munit-tools:error typeId="HTTP:SERVICE_UNAVAILABLE"/></munit-tools:then-return>
       </munit-tools:mock-when>
+      <munit-tools:spy processor="http:request">
+        <munit-tools:with-attributes><munit-tools:with-attribute attributeName="doc:name" whereValue="Get carrier shipment"/></munit-tools:with-attributes>
+        <munit-tools:before-call><munit-tools:sleep time="5000" timeUnit="MILLISECONDS"/></munit-tools:before-call>
+      </munit-tools:spy>
     </munit:behavior>
     <munit:execution>
       <set-variable variableName="shipmentDate" value="2026-11-19"/>
-      <set-variable variableName="deadlineMillis" value="#[output application/java --- (now() as Number {unit: 'milliseconds'}) + 150]"/>
+      <set-variable variableName="deadlineMillis" value="#[output application/java --- (now() as Number {unit: 'milliseconds'}) + 5000]"/>
       <try>
         <flow-ref name="list-shipments"/>
         <error-handler>
