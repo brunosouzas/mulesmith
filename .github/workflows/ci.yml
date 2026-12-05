@@ -45,6 +45,10 @@ jobs:
           (cd plugins/engineering-profile/skills/project-profile/scripts && "$RUNNER_TEMP/venv/bin/python" -m unittest discover -s tests)
           (cd plugins/mule-engineering/skills/mule-app/scripts && "$RUNNER_TEMP/venv/bin/python" -m unittest discover -s tests)
 
+      - name: Maven watchdog test
+        if: ${{ !cancelled() }}
+        run: bash tooling/ci/test-mvn-watchdog.sh
+
       - name: Skill frontmatter is strict YAML
         if: ${{ !cancelled() }}
         run: |
@@ -76,15 +80,22 @@ jobs:
             "https://archive.apache.org/dist/maven/maven-3/${MAVEN_VERSION}/binaries/apache-maven-${MAVEN_VERSION}-bin.tar.gz"
           echo "${MAVEN_SHA512}  maven.tar.gz" | sha512sum -c -
           tar -xzf maven.tar.gz
-          echo "MVN=$RUNNER_TEMP/apache-maven-${MAVEN_VERSION}/bin/mvn" >> "$GITHUB_ENV"
+          echo "REAL_MVN=$RUNNER_TEMP/apache-maven-${MAVEN_VERSION}/bin/mvn" >> "$GITHUB_ENV"
+          # A time limit on each Maven run: a hang fails with its thread dumps and output (fd 3 of the step).
+          echo "MVN=$GITHUB_WORKSPACE/tooling/ci/mvn-watchdog.sh" >> "$GITHUB_ENV"
+          # Before timeout-minutes (45): a run still going then reports before the job is cancelled.
+          echo "MVN_DEADLINE=$(($(date +%s) + 40 * 60))" >> "$GITHUB_ENV"
           echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
 
       - name: Compile and package every example
-        run: bash tooling/ci/package-examples.sh "$RUNNER_TEMP/m2"
+        run: |
+          exec 3>&1
+          bash tooling/ci/package-examples.sh "$RUNNER_TEMP/m2"
 
       - name: MUnit tests of every example
         run: |
           set -uo pipefail
+          exec 3>&1
           export MAVEN_ARGS="-s $GITHUB_WORKSPACE/tooling/ci/settings-public.xml -Dmaven.repo.local=$RUNNER_TEMP/m2 -Dmaven.wagon.http.retryHandler.count=3"
           rc=0
           for script in plugins/*/skills/*/scripts/verify-examples.sh; do
